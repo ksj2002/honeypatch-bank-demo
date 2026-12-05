@@ -5,7 +5,7 @@
 - 가설은 실행 전에 고정했다. 결과를 본 뒤에 가설이나 조건을 바꾸지 않는다.
 - 측정 방식(스크립트, 조건, 반복 횟수 등)을 바꿔야 하면 바꿔도 되지만, **무엇을 왜 바꿨는지** 기록해 둔다.
 - 14주차 TA 자료에서 요구하는 지표나 조건이 더 있으면 **추가**한다. 기존 지표와 가설은 그대로 두고, 추가한 측정은 실행 전 가설이 없었으므로 "추가 측정"으로 구분해 기록한다.
-- 측정은 브라우저가 아니라 스크립트([`week14/measure.ps1`](week14/measure.ps1))로 API에 직접 요청한다. 프론트는 띄우지 않아도 된다.
+- 측정은 브라우저가 아니라 스크립트([`measure.ps1`](measure.ps1))로 API에 직접 요청한다. 프론트는 띄우지 않아도 된다.
 
 ## 0. 준비
 
@@ -20,7 +20,7 @@ git pull
 
 ## 1. 가짜 고객 수 바꾸기
 
-`backend/src/main/resources/data.sql`을 VS Code 등 편집기로 열어 아래 표대로 고친 뒤, **파일을 저장하고 서버를 재시작한다.** 서버는 시작할 때마다 이 파일로 데이터를 새로 넣으므로, 재시작하지 않으면 바뀐 가짜 고객 수가 반영되지 않는다.
+`src/backend/src/main/resources/data.sql`을 VS Code 등 편집기로 열어 아래 표대로 고친 뒤, **파일을 저장하고 서버를 재시작한다.** 서버는 시작할 때마다 이 파일로 데이터를 새로 넣으므로, 재시작하지 않으면 바뀐 가짜 고객 수가 반영되지 않는다.
 
 | 조건 | 할 일 |
 |---|---|
@@ -38,14 +38,14 @@ SELECT X, '가짜' || X, 1000000 + X FROM SYSTEM_RANGE(11, 1000);
 조건마다 아래를 반복한다(10 → 1,000 → 10,000).
 
 0. 1절대로 `data.sql`을 조건에 맞춘다(10행은 그대로).
-1. 서버 시작: `cd backend` 후 `.\gradlew bootRun`
+1. 서버 시작: `cd src/backend` 후 `.\gradlew bootRun`
 2. 다른 터미널에서 측정:
    ```powershell
-   cd docs\week14
+   cd experiments
    powershell -ExecutionPolicy Bypass -File .\measure.ps1 -Rows 10
    ```
    `-Rows`는 현재 조건값(10, 1000, 10000)이고 파일 이름 표시용이다.
-   이 명령만 실행하면 **측정부터 저장까지 스크립트가 알아서 한다.** 모드를 HONEY로 바꾸고, 정상 세션과 미끼 세션을 각각 35회 조회한 뒤, 결과를 `docs/week14/result-<행 수>.csv`로 저장하고 화면에 요약(중앙값, 최소, 최대, 본문 크기)을 출력한다.
+   이 명령만 실행하면 **측정부터 저장까지 스크립트가 알아서 한다.** 모드를 HONEY로 바꾸고, 정상 세션과 미끼 세션을 각각 35회 조회한 뒤, 결과를 `experiments/result-<행 수>.csv`로 저장하고 화면에 요약(중앙값, 최소, 최대, 본문 크기)을 출력한다.
 3. 백엔드 로그 확인: 미끼 세션은 `source=decoy_customers rows=<조건값>`, 정상 세션은 `source=customers rows=10`이어야 한다. 다르면 `data.sql` 저장이나 재시작을 빠뜨린 것이니 고치고 다시 잰다. 스크립트는 이전 CSV를 덮어쓰지 않고 `result-1000-run2.csv`처럼 새 이름으로 저장하므로, 마지막 파일을 쓴다.
 4. 서버 종료(`Ctrl+C`)
 
@@ -54,10 +54,10 @@ SELECT X, '가짜' || X, 1000000 + X FROM SYSTEM_RANGE(11, 1000);
 저장소 최상위 폴더(`honeypatch-bank-demo`)에서 `data.sql`을 원래대로 되돌린다.
 
 ```powershell
-git checkout -- backend/src/main/resources/data.sql
+git checkout -- src/backend/src/main/resources/data.sql
 ```
 
-결과 CSV는 `docs/week14`에 남아 있으니 결과를 정리할 때 사용한다. 만약 팀과 공유해야 하면 브랜치를 만들어 `docs/week14`만 커밋하고 PR로 올린다(`git add .`은 쓰지 않는다).
+결과 CSV는 `experiments`에 남아 있으니 결과를 정리할 때 사용한다. 만약 팀과 공유해야 하면 브랜치를 만들어 `experiments`만 커밋하고 PR로 올린다(`git add .`은 쓰지 않는다).
 
 ## 4. 주의할 점
 
@@ -73,7 +73,7 @@ git checkout -- backend/src/main/resources/data.sql
 - 측정 날짜, PC(OS, CPU, 메모리), `java -version` 결과. 보고서 6장의 측정 조건과 다르면 다르다고 표시해 둔다.
 
 **조건마다**
-- `result-<행 수>.csv`: 스크립트가 `docs/week14`에 자동으로 저장한다. 지우거나 고치지 않는다.
+- `result-<행 수>.csv`: 스크립트가 `experiments`에 자동으로 저장한다. 지우거나 고치지 않는다.
 - 스크립트가 출력한 요약(두 줄): 아래 표에 옮긴다.
 
 **있을 때만**

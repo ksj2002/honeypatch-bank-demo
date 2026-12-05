@@ -2,7 +2,7 @@
 
 소프트웨어 및 시스템 보안 · 논문 구현 프로젝트 (9팀)
 
-> ⚠️ **개발 전 반드시 읽을 것: 이 README → [`docs/api.md`](docs/api.md)**
+> ⚠️ **개발 전 반드시 읽을 것: 이 README → [`docs/api.md`](api.md)**
 > ⚠️ **`main`에 직접 push 금지. 반드시 브랜치를 만들어서 작업하고 PR로 올린다.**
 
 ---
@@ -38,13 +38,13 @@
 ### 전체
 ```
 honeypatch-bank-demo/
-  frontend/        화면
-  backend/         Spring Boot 서버 (포트 8080)
+  src/frontend/    화면
+  src/backend/     Spring Boot 서버 (포트 8080)
   docs/api.md      API 명세 (개발 기준 문서)
 ```
 
 ### backend
-`backend/src/main/java/com/team9/honeypatchbankdemo/`
+`src/backend/src/main/java/com/team9/honeypatchbankdemo/`
 ```
 honeypatchbankdemo/
   HoneypatchBankDemoApplication.java   ← 아무도 안 건드림
@@ -64,7 +64,7 @@ honeypatchbankdemo/
     CustomerRepository.java            (JdbcTemplate으로 조회)
     ModeController.java                (모드 조회/변경 API)
 ```
-`backend/src/main/resources/`
+`src/backend/src/main/resources/`
 ```
   schema.sql, data.sql                 ← 백엔드 B
   application.properties               ← 팀장
@@ -72,7 +72,7 @@ honeypatchbankdemo/
 
 ### frontend
 ```
-frontend/
+src/frontend/
   index.html        로그인 화면      (프론트 A)
   admin.html        관리자 화면      (프론트 B)
   css/login.css     (프론트 A)
@@ -107,7 +107,7 @@ frontend/
 
 ### Backend
 ```powershell
-cd backend
+cd src/backend
 .\gradlew bootRun        # Windows
 ./gradlew bootRun        # Mac, Linux
 ```
@@ -127,7 +127,7 @@ cd backend
 2. 브라우저 주소가 `127.0.0.1:5500`으로 열리면 **`localhost:5500`으로 바꿔서 접속한다.**
    - 서버의 CORS 허용 주소가 `http://localhost:5500` 하나뿐이다.
    - `127.0.0.1`로 접속하면 **로그인 상태(세션 쿠키)가 유지되지 않는다.**
-3. Live Server를 저장소 루트에서 열면 주소가 `localhost:5500/frontend/index.html`이 된다. 동작에는 문제없다.
+3. Live Server를 저장소 루트에서 열면 주소가 `localhost:5500/src/frontend/index.html`이 된다. 동작에는 문제없다.
 
 ## 5. 협업 규칙
 
